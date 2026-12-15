@@ -653,9 +653,6 @@ export class ServerStatsSettingsComponent {
         if (!this.config.store.plugin.serverStats.defaultMetrics) {
             this.config.store.plugin.serverStats.defaultMetrics = { cpu: true, ram: true, disk: true, net: true, gpu: true };
         }
-        if (this.config.store.plugin.serverStats.defaultMetrics.gpu === undefined) {
-            this.config.store.plugin.serverStats.defaultMetrics.gpu = true;
-        }
         return this.config.store.plugin.serverStats.defaultMetrics;
     }
     

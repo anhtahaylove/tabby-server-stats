@@ -20,7 +20,7 @@ import { formatMiB } from '../gpu'
             
             <ng-container *ngIf="!loading">
                 <ng-container *ngIf="defaultMetrics.cpu">
-                    <div class="stat-section" [title]="'CPU' + ' ' + (currentStats.cpu | number:'1.1-1') + '%'">
+                    <div class="stat-section" [title]="('CPU' | translate) + ' ' + (currentStats.cpu | number:'1.1-1') + '%'">
                         <div class="stat-label">
                             <i *ngIf="showDefaultIcons" [class]="getIconClass(defaultIcons.cpu)" style="font-size: 11px;"></i>
                             <span>{{ 'CPU' | translate }}</span>
@@ -36,7 +36,7 @@ import { formatMiB } from '../gpu'
                 </ng-container>
 
                 <ng-container *ngIf="defaultMetrics.ram">
-                    <div class="stat-section" [title]="'RAM' + ' ' + (currentStats.mem | number:'1.1-1') + '%'">
+                    <div class="stat-section" [title]="('RAM' | translate) + ' ' + (currentStats.mem | number:'1.1-1') + '%'">
                         <div class="stat-label">
                             <i *ngIf="showDefaultIcons" [class]="getIconClass(defaultIcons.ram)" style="font-size: 11px;"></i>
                             <span>{{ 'RAM' | translate }}</span>
@@ -71,7 +71,7 @@ import { formatMiB } from '../gpu'
                 </ng-container>
 
                 <ng-container *ngIf="defaultMetrics.disk">
-                    <div class="stat-section" [title]="'DISK /' + ' ' + (currentStats.disk | number:'1.0-0') + '%'">
+                    <div class="stat-section" [title]="('DISK' | translate) + ' / ' + (currentStats.disk | number:'1.0-0') + '%'">
                         <div class="stat-label">
                             <i *ngIf="showDefaultIcons" [class]="getIconClass(defaultIcons.disk)" style="font-size: 11px;"></i>
                             <span>{{ 'DISK' | translate }}</span>

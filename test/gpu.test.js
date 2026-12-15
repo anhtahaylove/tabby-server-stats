@@ -19,6 +19,8 @@ assert.deepStrictEqual(parseGpuLine('TABBY-GPU 2 55.5 2048 49152 71 AMD Radeon\r
 })
 // No GPU on the host: count 0, no name.
 assert.strictEqual(parseGpuLine('TABBY-GPU 0 0 0 0 0\n').count, 0)
+// nvidia-smi present but timed out: no value, the cache keeps the previous one.
+assert.strictEqual(parseGpuLine('TABBY-GPU-ERR\n'), null)
 // Line still streaming in: not parsed yet.
 assert.strictEqual(parseGpuLine('TABBY-GPU 1 12.0 100 200 4'), null)
 assert.strictEqual(parseGpuLine('TABBY-STATS-START 1 2 3 4 5\n'), null)

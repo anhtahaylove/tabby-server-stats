@@ -141,8 +141,12 @@ export class StatsService {
         const conf = this.config?.store?.plugin?.serverStats || {};
         const defaultInterval = Math.max(1, conf.defaultInterval || 3);
         const defaultMetrics = conf.defaultMetrics || { cpu: true, ram: true, disk: true, net: true, gpu: true };
-        const isGpuEnabled = defaultMetrics.gpu !== false;
-        const isAnyDefaultMetricEnabled = Boolean(defaultMetrics.cpu || defaultMetrics.ram || defaultMetrics.disk || defaultMetrics.net || isGpuEnabled);
+        const isAnyDefaultMetricEnabled = Boolean(defaultMetrics.cpu || defaultMetrics.ram || defaultMetrics.disk || defaultMetrics.net);
+        // GPU rides on the base cycle, so users who turned every default metric off (custom-only) get no GPU probe either.
+        const isGpuEnabled = defaultMetrics.gpu !== false && isAnyDefaultMetricEnabled;
+        if (!isGpuEnabled && cache.baseStats.gpu.count) {
+            cache.baseStats = { ...cache.baseStats, gpu: { ...EMPTY_GPU } };
+        }
         const customMetrics: CustomMetric[] = conf.customMetrics || [];
 
         // If another request is currently running for this server, return current stats immediately
@@ -252,7 +256,8 @@ export class StatsService {
                 const gpu = parseGpuLine(currentBuffer);
                 if (gpu && JSON.stringify(gpu) !== JSON.stringify(cache.baseStats.gpu)) {
                     cache.baseStats = { ...cache.baseStats, gpu };
-                    updated = true;
+                    // Before the first base line, emitting would flash CPU/RAM/DISK as 0%.
+                    updated = updated || cache.lastBaseSuccess > 0;
                 }
             }
 
